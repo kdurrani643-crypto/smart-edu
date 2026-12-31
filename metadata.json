@@ -1,0 +1,6 @@
+{
+  "name": "SMART EDU",
+  "description": "Multi-role school portal with Parent, Teacher, and Student panels featuring connected attendance, homework, marks, fee vouchers and payment proofs, timetable, announcements, transport live status, online classes, push-style notifications, settings, and an AI Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
