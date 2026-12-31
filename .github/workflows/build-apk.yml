@@ -15,10 +15,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Android SDK 37
+      - name: Install Android SDK 36
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0" || true
+          ls $ANDROID_HOME/platforms
+      - name: Use SDK 36 for this build
+        run: |
+          grep -rl "compileSdk = 37" app/ || true
+          sed -i 's/compileSdk = 37/compileSdk = 36/g; s/targetSdk = 37/targetSdk = 36/g; s/compileSdk 37/compileSdk 36/g; s/targetSdk 37/targetSdk 36/g' app/build.gradle.kts || true
+          grep -n "Sdk" app/build.gradle.kts || true
       - name: Create debug keystore in repo root
         run: |
           if [ ! -f ./debug.keystore ]; then
